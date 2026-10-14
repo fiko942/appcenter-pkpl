@@ -14,7 +14,7 @@
 | **NIM** | 202310370311437 |
 | **Kelas** | Informatika AD |
 | **Tanggal Dibuat** | 02 Oktober 2026 |
-| **Tanggal Terakhir Diperbarui** | 02 Oktober 2026 |
+| **Tanggal Terakhir Diperbarui** | 14 Oktober 2026 |
 | **Status** | Final |
 
 ---
@@ -23,6 +23,7 @@
 | Versi | Tanggal Revisi | Diperbarui Oleh | Deskripsi Perubahan |
 | :---: | :---: | :---: | :--- |
 | 1.0 | 02 Oktober 2026 | Wiji Fiko Teren | Penyusunan draf awal Rencana Pengujian Modul 1 berbasis standar ISO/IEC/IEEE 29119-3 untuk peran Member. |
+| 1.1 | 14 Oktober 2026 | Wiji Fiko Teren | Revisi fitur operasional ke-8 menjadi Manajemen Profil Pengguna (CRUD Profil Member) guna memenuhi kelengkapan operasi Create, Read, Update, Delete (RDY-6) pada evaluasi demo Modul 1. |
 
 ---
 
@@ -76,7 +77,7 @@ Pengujian difokuskan pada peran **Member** dengan total 8 fitur yang mencakup 3 
 | 5 | **Manajemen Lisensi & Rebind HWID** | Fitur Tambahan | Monitoring status lisensi aktif, pengikatan identitas mesin perangkat (*Machine ID / HWID*), serta eksekusi pelepasan lisensi (*unbind/rebind*) saat pengguna berpindah perangkat kerja. |
 | 6 | **Software Download Center** | Fitur Tambahan | Akses repositori berkas binary installer aplikasi yang diamankan dengan validasi status lisensi aktif dan token unduhan temporer. |
 | 7 | **Portal Afiliasi & Payout** | Fitur Tambahan | Pelacakan statistik konversi tautan referensi mitra, pemantauan saldo komisi penjualan, pencatatan rekening penarikan bank/e-wallet, serta pengajuan pencairan dana (*payout request*). |
-| 8 | **Tutorial Hub & Video Player** | Fitur Tambahan | Akses repositori materi dokumentasi penggunaan software, filtering materi berdasarkan kategori aplikasi, dan pemutaran video panduan pada modal terintegrasi. |
+| 8 | **Manajemen Profil Pengguna (Profile Management)** | Fitur Tambahan | Pengelolaan siklus CRUD data akun member mencakup inisialisasi entri saat registrasi (Create), penayangan informasi profil (Read), pembaruan nama lengkap & kontak WhatsApp (Update), pembaruan kata sandi akun (Update Password), serta pelepasan sesi aktif (Delete/Logout). |
 
 #### Di Luar Cakupan (Out-of-Scope)
 | No. | Fitur / Aspek | Alasan Pengecualian |
@@ -90,8 +91,8 @@ Pengujian difokuskan pada peran **Member** dengan total 8 fitur yang mencakup 3 
 | Bidang | Detail |
 | :--- | :--- |
 | **Nama Peran** | Member (Pelanggan / Pengguna Terdaftar) |
-| **Deskripsi Peran** | Pengguna yang memiliki akun terdaftar pada sistem, bertindak sebagai pembeli software, pemilik lisensi resmi, pengunduh binary aplikasi, dan mitra penerima komisi program afiliasi. |
-| **Fitur yang Dapat Diakses** | Login, Register, Forgot Password, Dashboard Pengguna, Katalog Pembelian, Riwayat Transaksi & Pembayaran, Manajemen Lisensi & Rebind HWID, Download Center, Portal Afiliasi & Permintaan Payout, serta Tutorial Hub. |
+| **Deskripsi Peran** | Pengguna yang memiliki akun terdaftar pada sistem, bertindak sebagai pembeli software, pemilik lisensi resmi, pengunduh binary aplikasi, mitra penerima komisi program afiliasi, dan pemilik profil akun pengguna. |
+| **Fitur yang Dapat Diakses** | Login, Register, Forgot Password, Dashboard Pengguna, Katalog Pembelian, Riwayat Transaksi & Pembayaran, Manajemen Lisensi & Rebind HWID, Download Center, Portal Afiliasi & Permintaan Payout, serta Manajemen Profil Pengguna. |
 | **Alasan Pemilihan** | Peran Member merepresentasikan alur bisnis utama (*core business value*) platform AppCenter. Seluruh siklus transaksi, validasi lisensi kriptografis, dan retensi pengguna berpusat pada peran ini sehingga menyediakan variasi skenario fungsional yang kaya untuk seluruh rangkaian praktikum PKPL. |
 
 ### 1.4 Asumsi dan Batasan
@@ -184,7 +185,7 @@ Pada Modul 1, arah dan teknik pengujian belum perlu ditentukan. Bagian ini dilen
 | :--- | :--- |
 | **Akun Uji Valid** | Akun Member terdaftar: `testuser@ziqva.com` dengan kata sandi valid `Password123!`. |
 | **Akun Uji Tidak Valid** | 1. Email belum terdaftar: `unregistered_user@example.com`.<br>2. Format email salah: `invalid-email-format`.<br>3. Kata sandi salah atau tidak memenuhi batas minimal 6 karakter. |
-| **Contoh Data Input** | 1. String Machine ID (HWID): `BFEBFBFF000906EA-UUID-7729-AZ`.<br>2. Kode Kupon Diskon: `PROMOHEMAT10`.<br>3. Data Rekening Penarikan Afiliasi: Bank BCA, Nomor Rekening `8735091234`, Nama Pemilik `Wiji Fiko Teren`. |
+| **Contoh Data Input** | 1. String Machine ID (HWID): `BFEBFBFF000906EA-UUID-7729-AZ`.<br>2. Kode Kupon Diskon: `PROMOHEMAT10`.<br>3. Data Rekening Penarikan Afiliasi: Bank BCA, Nomor Rekening `8735091234`, Nama Pemilik `Wiji Fiko Teren`.<br>4. Data Profil Member: Nama lengkap `Wiji Fiko Teren`, nomor WhatsApp `081234567890`, perusahaan `Ziqva Labs`, kombinasi kata sandi baru `NewPassword456!`. |
 | **Data Uji Tambahan** | Belum ditetapkan; dilengkapi pada modul berikutnya sesuai kebutuhan teknik pengujian dinamis. |
 
 ---

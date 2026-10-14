@@ -46,12 +46,12 @@ Panduan ini disusun untuk membantu **Wiji Fiko Teren (NIM: 202310370311437)** da
   2. **ROL-1**: Fokus pengujian konsisten pada 1 peran, yaitu **Member**.
   3. **FTR-1, FTR-2, FTR-3**: Memiliki 8 fitur terpadu:
      - 3 Autentikasi: Login, Register, Forgot Password.
-     - 5 Tambahan: (1) Order & Checkout Produk, (2) Lisensi & Rebind Machine ID, (3) Download Center, (4) Mitra Afiliasi & Payout, (5) Tutorial Hub.
+     - 5 Tambahan: (1) Order & Checkout Produk, (2) Lisensi & Rebind Machine ID, (3) Download Center, (4) Mitra Afiliasi & Payout, (5) Manajemen Profil Member (CRUD Profil Pengguna).
   4. **UNQ-1**: Proyek unik pada platform Web.
-  5. **RDY-3**: Menyediakan variasi input (email, password, kupon diskon, HWID mesin, nomor rekening bank) untuk pengujian Equivalence Partitioning (EP) dan Boundary Value Analysis (BVA) pada Modul 2.
+  5. **RDY-3**: Menyediakan variasi input (email, password, kupon diskon, HWID mesin, nomor rekening bank, data biodata profil) untuk pengujian Equivalence Partitioning (EP) dan Boundary Value Analysis (BVA) pada Modul 2.
   6. **RDY-4**: Kode sumber lengkap (TypeScript & Svelte) tersedia untuk pengujian White-Box pada Modul 3.
   7. **RDY-5**: Alur kerja checkout hingga penerbitan lisensi dapat diotomatisasi (*E2E Automation*) pada Modul 4.
-  8. **RDY-6**: Terdapat siklus CRUD, perubahan status invoice (`PENDING` $\rightarrow$ `PAID` $\rightarrow$ `SETTLED`), dan mutasi saldo afiliasi.
+  8. **RDY-6**: Memiliki siklus operasi CRUD penuh pada data profil member (Create profil saat registrasi, Read profil & ringkasan akun, Update nama lengkap/WhatsApp/kata sandi, Delete/terminasi sesi login) serta mutasi siklus transaksi pesanan.
   9. **REQ-1**: Spesifikasi kebutuhan dan matriks fitur sistem terdokumentasi lengkap pada `docs/SYSTEM_FEATURE_MATRIX.md`.
 
 #### D. Penjelasan Alur Demonstrasi Aplikasi Lokal (Bobot 20%)
@@ -70,4 +70,4 @@ Panduan ini disusun untuk membantu **Wiji Fiko Teren (NIM: 202310370311437)** da
      - **Fitur 2 (Manajemen Lisensi & HWID)**: Buka menu Lisensi Saya $\rightarrow$ perlihatkan kode lisensi aktif $\rightarrow$ tunjukkan aksi bind & rebind Machine ID perangkat.
      - **Fitur 3 (Download Center)**: Buka menu Unduhan $\rightarrow$ perlihatkan file binary software yang hanya dapat diunduh jika memiliki lisensi aktif.
      - **Fitur 4 (Afiliasi & Payout)**: Buka menu Program Afiliasi $\rightarrow$ tunjukkan link referral, statistik klik, saldo komisi, dan form pengajuan penarikan dana (payout).
-     - **Fitur 5 (Tutorial Hub)**: Buka menu Tutorial $\rightarrow$ tunjukkan filter materi berdasarkan kategori dan pemutar video interaktif.
+     - **Fitur 5 (Manajemen Profil Member — Pembuktian CRUD Sesuai RDY-6)**: Buka menu Profil (`/#/member/profile`) $\rightarrow$ tunjukkan penayangan informasi biodata akun (Read) $\rightarrow$ ubah nama lengkap atau nomor WhatsApp (Update) $\rightarrow$ simpan dan verifikasi hasil perubahan $\rightarrow$ tunjukkan form pembaruan kata sandi (Update Password) $\rightarrow$ lakukan logout untuk mengakhiri sesi aktif pengguna (Delete/Destroy Session).
