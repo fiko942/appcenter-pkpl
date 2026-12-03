@@ -1,0 +1,21 @@
+Judul:
+PKPL Modul 5 — Automated Testing AppCenter Member (Cypress) | Wiji Fiko Teren
+
+Visibilitas:
+Unlisted
+
+Deskripsi:
+Rekaman end-to-end Automated Testing Modul 5 PKPL untuk AppCenter of Ziqva Labs (Member).
+Suite Cypress 13.17.0 menjalankan 3 flow: AT-LOGIN-01 (Login Member), AT-DL-01 (Download Center), dan AT-TUT-01 (Tutorial Hub).
+Hasil eksekusi: 6 passing, 0 failing.
+Nama: Wiji Fiko Teren
+NIM: 202310370311437
+Kelas: Informatika AD / PKPL D
+
+Tags:
+PKPL, Automated Testing, Cypress, AppCenter, SQA, Universitas Muhammadiyah Malang
+
+Setelah upload:
+1. Salin link unlisted.
+2. Tempel link ke Workbook_Modul-5_Automated-Testing_AppCenter.xlsx pada sheet Identity & Environment dan Evidence & Link.
+3. Upload workbook/ZIP final ke ILAB paling lambat H-1 sebelum Lab Session.

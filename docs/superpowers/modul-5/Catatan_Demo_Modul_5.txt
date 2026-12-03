@@ -1,0 +1,5 @@
+CATATAN DEMO MODUL 5 — AUTOMATED TESTING
+SUT: AppCenter of Ziqva Labs (Member), web, Cypress 13.17.0.
+Suite: AT-LOGIN-01 (login salah + login valid), AT-DL-01 (list + search Win), AT-TUT-01 (list + search Win). Hasil final: 6 passing, 0 failing.
+Urutan demo: 1) tunjukkan workbook Identity & Environment; 2) jelaskan scenario + traceability tiap flow; 3) putar Modul5-e2e-recording.mp4; 4) jelaskan failure analysis (support import, session stub race, Xvfb /tmp); 5) jawab pertanyaan locator/assertion.
+Locator: #login-email/#login-password stabil; pencarian memakai placeholder. Assertion: pesan error, hash dashboard, hasil filter. Intercept dipakai untuk data terkontrol session/katalog; backend logic sudah diverifikasi Modul 3/4.
