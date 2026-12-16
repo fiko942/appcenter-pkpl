@@ -1,0 +1,45 @@
+CATATAN DEMO LAB SESSION MODUL 6 — VERSI LOKAL (LIGHTHOUSE)
+Wiji Fiko Teren — NIM 202310370311437 (ganjil) — Informatika AD / PKPL D
+Proyek: AppCenter Ziqva Labs lokal di http://localhost:4829
+Dokumen: Lab-Session_Modul-6_Lighthouse-Lokal_AppCenter.docx
+
+URUTAN PRESENTASI
+1. Pembuka: Lab Session = performance testing proyek sendiri. Karena proyek dijalankan lokal (localhost:4829), tool-nya Lighthouse sesuai Modul 6 hlm. 19 (hosted = Pingdom, lokal = Lighthouse). NIM ganjil hanya menentukan website pre-lab (I-Lab + Informatika), bukan tool Lab Session.
+2. Setup lokal: database online proyek sedang down, jadi pakai MySQL lokal DBngin (MySQL 8.4.7, port 3306). Database appcenter_pkpl dibuat, skema Prisma 40 model diterapkan, seed demo: 1 Member, 1 admin, 1 kategori, 3 produk. Yang dimigrasi skema + seed demo, BUKAN data production (database online tidak bisa diakses/diekspor).
+3. Jalankan server lokal port 4829 dengan DATABASE_URL lokal via environment variable, tanpa mengubah .env asli. Verifikasi: halaman awal terbuka, login Member demo berhasil, dashboard Member terbuka.
+   Akun demo lokal — Member: <email demo lokal> / <password demo lokal>
+   Akun demo lokal — Admin: <username admin demo lokal> / <password demo lokal> (PIN <PIN demo lokal>)
+4. Prosedur Lighthouse: buka halaman di Chrome > DevTools (Inspect) > tab Lighthouse > Mode Navigation, Device Desktop, kategori Performance saja > Analyze page load. Ulangi 3x per halaman, ambil median. Halaman: login (/#/member/login) dan dashboard Member (/#/member/dashboard, setelah login).
+5. Hasil median: Login skor 100 (run 100/99/100), FCP 594 ms, LCP 594 ms, TBT 0 ms, CLS 0, Speed Index 687 ms, 2,94 MB, 16 request.
+   Dashboard skor 98 (run 71/98/99), FCP 565 ms, LCP 565 ms, TBT 0 ms, CLS 0,004, Speed Index 1.543 ms, 2,79 MB, 12 request.
+6. Jelaskan run 1 dashboard 71 (FCP/LCP 2,6 detik) = cold start (cache dingin + kompilasi awal Tailwind CDN), run 2-3 stabil 98-99. Median dipakai agar cold start tidak mendominasi; semua run tetap dilaporkan.
+7. Bottleneck: bundle JavaScript SPA ±2,72 MB (92-97% byte weight), unused JavaScript ±2,4 MB (opportunity terbesar Lighthouse). HTML awal hanya ±3 KB (shell SPA). Request sedikit (12-16), respons server lokal 0-20 ms, jadi bottleneck bukan server/database, tapi ukuran bundle di browser.
+8. Rekomendasi: code splitting/lazy loading per route, build Tailwind lokal (bukan CDN runtime), minify JS/CSS, gzip/brotli + header cache di production.
+9. Penutup + batasan jujur: skor lokal cenderung lebih tinggi karena tanpa latensi internet (Lighthouse Desktop tetap simulasi throttling RTT 40 ms / 10.240 Kbps, CPU multiplier 1). Data seed demo, bukan production. Hanya kategori Performance Desktop, dua halaman Member.
+
+ANGKA KUNCI (hafalkan)
+- Login: median 100; FCP/LCP 0,59 dtk; TBT 0; CLS 0; SI 0,69 dtk; 2,94 MB; 16 request.
+- Dashboard: median 98; FCP/LCP 0,57 dtk; TBT 0; CLS 0,004; SI 1,54 dtk; 2,79 MB; 12 request.
+- Bundle JS ±2,72 MB; unused JS ±2,4 MB; unused CSS 38-53 KiB; minify JS 17 KiB, CSS 16 KiB.
+- Database lokal: appcenter_pkpl, 40 tabel, seed 1 user + 1 admin + 3 produk.
+
+Q&A ANTISIPASI
+Q: Kenapa Lighthouse, bukan Pingdom?
+A: Modul 6 hlm. 19: proyek web hosted diuji Pingdom, proyek lokal diuji Lighthouse. Lab Session ini proyeknya dijalankan lokal di localhost:4829, jadi Lighthouse. NIM ganjil hanya untuk website pre-lab.
+Q: Kenapa database lokal? Kenapa tidak database online?
+A: Database online proyek sedang down/tidak dapat diakses, jadi dipakai MySQL lokal DBngin sebagai pengganti agar aplikasi tetap bisa jalan dan diuji. Skema Prisma diterapkan ke database lokal dan diisi seed demo; data production tidak dimigrasi karena tidak bisa diekspor dari database yang down.
+Q: Kenapa skornya tinggi sekali (98-100)? Apa valid?
+A: Valid untuk kondisi lokal, tapi harus dibaca dengan batasannya: tidak ada latensi internet karena server dan browser satu mesin. Lighthouse Desktop tetap menerapkan simulasi throttling jaringan. Di production skornya akan lebih rendah, terutama karena bundle JS 2,72 MB harus diunduh lewat internet.
+Q: Kenapa run 1 dashboard hanya 71?
+A: Cold start: cache dingin dan Tailwind CDN dikompilasi pertama kali di browser, FCP/LCP 2,6 detik. Run 2-3 setelah hangat stabil 98-99. Karena itu dipakai median 3 run dan semua run dilaporkan.
+Q: Apa arti FCP, LCP, TBT, CLS, Speed Index?
+A: FCP = konten pertama tampil; LCP = elemen konten terbesar tampil; TBT = total waktu main thread terblokir long task (interaksi terhambat); CLS = pergeseran layout tak terduga; Speed Index = seberapa cepat konten terlihat terisi.
+Q: Bottleneck-nya apa?
+A: Bundle JavaScript SPA ±2,72 MB, ±2,4 MB di antaranya unused di halaman yang diuji. Server/database lokal cepat (respons awal 0-20 ms) dan request sedikit.
+Q: Perbaikan pertama yang dilakukan apa?
+A: Code splitting/lazy loading agar tiap halaman hanya memuat JS yang dibutuhkan, build Tailwind lokal menggantikan CDN, lalu gzip/brotli + header cache di production.
+Q: Kenapa Speed Index dashboard lebih lambat dari login padahal FCP sama?
+A: FCP/LCP mengukur tampil awal/terbesar, Speed Index mengukur keterisian visual keseluruhan. Dashboard terisi bertahap setelah data Member dimuat, jadi SI median 1,54 detik vs login 0,69 detik.
+
+
+[Catatan versi superpowers: kredensial demo lokal disamarkan; kredensial aslinya ada di file lokal Mac fiko.]

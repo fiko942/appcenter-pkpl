@@ -1,0 +1,149 @@
+AGENDA DEMO MODUL 6 — NON-FUNCTIONAL TESTING (PERFORMANCE)
+Wiji Fiko Teren — NIM 202310370311437 (ganjil) — Informatika AD / PKPL D
+Proyek: AppCenter Ziqva Labs (scope Member)
+
+============================================================
+A. PERSIAPAN SEBELUM DEMO (lakukan 15-30 menit sebelumnya)
+============================================================
+[ ] 1. Buka DBngin, pastikan server MySQL 8.4.7 statusnya Running
+       (port 3306, user root, tanpa password).
+       Database yang dipakai: appcenter_pkpl (40 tabel + seed demo).
+[ ] 2. Jalankan server AppCenter lokal di terminal editor:
+       node dist/server.js dengan DATABASE_URL lokal dan PORT=4829
+       (environment variable, .env asli tidak diubah).
+       Cek muncul log server berjalan, lalu buka:
+       http://localhost:4829
+       Pastikan halaman awal/login tampil normal.
+[ ] 3. Tes login Member demo sekali:
+       Email    : <email demo lokal>
+       Password : <password demo lokal>
+       Pastikan masuk ke dashboard Member, lalu logout lagi
+       (demo dimulai dari keadaan logout).
+[ ] 4. Siapkan tab Chrome:
+       - Tab 1: http://localhost:4829/#/member/login
+       - Tab 2: dokumen Pre-Lab (docx/PDF) terbuka di halaman ringkasan
+       - Tab 3: dokumen Lab Session terbuka di halaman ringkasan
+       - DevTools siap dibuka (klik kanan > Inspect), tab Lighthouse.
+[ ] 5. Siapkan file cadangan bila ditanya bukti:
+       - Link hasil Pingdom I-Lab dan Informatika (ada di cheat sheet)
+       - Screenshot hasil ada di dalam kedua dokumen (Gambar 1-5 pre-lab,
+         screenshot Lighthouse di dokumen Lab Session)
+[ ] 6. Baca ulang Cheat_Sheet_Demo_Modul_6.txt sekali jalan,
+       terutama angka kunci dan jawaban Q&A.
+
+Catatan: kalau server lokal tidak mau jalan, cek urut:
+DBngin Running? -> port 4829 bebas? -> jalankan ulang server ->
+refresh Chrome. Jangan panik, dokumen hasil pengujian sudah lengkap
+sebagai bukti utama.
+
+============================================================
+B. AGENDA PRESENTASI
+============================================================
+
+1. PEMBUKA (1 menit)
+   - Perkenalkan diri: nama, NIM ganjil, kelas PKPL D.
+   - Modul 6 = non-functional testing, fokusnya performance testing
+     (page speed) untuk proyek berbasis web.
+   - Alur demo: pre-lab dulu, lalu Lab Session proyek sendiri,
+     terakhir tanya jawab.
+
+2. PRE-LAB — PINGDOM I-LAB vs INFORMATIKA UMM (5-7 menit)
+   a. Ketentuan: proyek web + NIM ganjil = Pingdom pada website
+      I-Lab dan Informatika UMM.
+   b. Metode: tools.pingdom.com, lokasi pengujian sama untuk keduanya
+      (Asia - Japan - Tokyo), malam 16 Desember 2026.
+      I-Lab diuji 2x untuk cek konsistensi (1,46 dtk dan 1,36 dtk,
+      grade/ukuran/request identik).
+   c. Hasil utama (tunjukkan tabel Testing Summary):
+      - I-Lab: grade B 86, 1,36 detik, 2,6 MB, 35 request.
+      - Informatika: grade D 68, 3,31 detik, 4,1 MB, 158 request.
+   d. Analisis I-Lab:
+      - Bottleneck gambar 2,1 MB (78,55% ukuran halaman).
+      - Satu domain, semua 200 OK, gzip sudah optimal (A 100).
+      - Kelemahan: Expires headers F 45 (cache browser belum diatur),
+        jumlah request E 60.
+   e. Analisis Informatika:
+      - Bottleneck request JS/CSS plugin WordPress:
+        59 script + 53 CSS dari total 158 request.
+      - JavaScript 1,8 MB (43,46%), font 887,8 KB,
+        embed YouTube 976,9 KB (24,73%) dari domain pihak ketiga.
+      - gzip F, Expires headers F, fewer HTTP requests F,
+        ada 3 redirect 302.
+   f. Perbandingan dan kesimpulan:
+      - Informatika hanya sekitar 58% lebih besar, tapi 2,4x lebih
+        lambat. Penyebabnya jumlah request 4,5x lipat, gzip belum
+        memadai, dan domain pihak ketiga — bukan ukuran saja.
+      - Rekomendasi: I-Lab kompres gambar + header cache;
+        Informatika aktifkan gzip, bundling/minify JS-CSS,
+        Expires headers, kurangi font, lazy-load embed YouTube.
+      - Catatan jujur: fungsi kedua website berbeda (aplikasi layanan
+        vs portal konten) dan hasil Pingdom adalah potret sesaat
+        dari Tokyo; yang dibandingkan pola bottleneck-nya.
+
+3. LAB SESSION — LIGHTHOUSE APP CENTER LOKAL (5-7 menit)
+   a. Ketentuan tool: Modul 6 halaman 19 — proyek web yang sudah
+      hosted diuji Pingdom, proyek yang masih lokal diuji Lighthouse.
+      Lab Session ini proyeknya dijalankan lokal
+      (http://localhost:4829), jadi tool-nya Lighthouse.
+      NIM ganjil hanya menentukan website pre-lab.
+   b. Setup lokal:
+      - Database online proyek sedang down, jadi dipakai MySQL lokal
+        DBngin (8.4.7, port 3306), database appcenter_pkpl.
+      - Skema Prisma 40 model diterapkan, diisi seed demo:
+        1 Member, 1 admin, 1 kategori, 3 produk.
+      - Yang dimigrasi skema + seed demo, bukan data production
+        (database online tidak bisa diakses/diekspor).
+   c. Demo langsung (live):
+      - Tunjukkan halaman login localhost:4829.
+      - Login Member demo, tunjukkan dashboard Member.
+      - Buka DevTools > tab Lighthouse: Mode Navigation,
+        Device Desktop, kategori Performance saja.
+      - Jelaskan prosedur: Analyze page load, diulang 3x per
+        halaman, nilai yang dipakai median.
+        (Hasil lengkap sudah ada di dokumen; run live hanya
+        demonstrasi prosedur bila asisten meminta.)
+   d. Hasil median (tunjukkan tabel di dokumen):
+      - Login: skor 100, FCP 594 ms, LCP 594 ms, TBT 0 ms,
+        CLS 0, Speed Index 687 ms, 2,94 MB, 16 request.
+      - Dashboard: skor 98, FCP 565 ms, LCP 565 ms, TBT 0 ms,
+        CLS 0,004, Speed Index 1.543 ms, 2,79 MB, 12 request.
+      - Run 1 dashboard skor 71 = cold start (cache dingin +
+        kompilasi awal Tailwind CDN); run 2-3 stabil 98-99.
+        Semua run tetap dilaporkan, median yang dipakai.
+   e. Analisis bottleneck:
+      - Bundle JavaScript SPA sekitar 2,72 MB (92-97% byte weight),
+        unused JavaScript sekitar 2,4 MB (opportunity terbesar).
+      - HTML awal hanya sekitar 3 KB (shell SPA), request sedikit,
+        respons server lokal 0-20 ms. Jadi bottleneck bukan
+        server/database, tapi ukuran bundle di browser.
+   f. Rekomendasi perbaikan:
+      - Code splitting / lazy loading per route.
+      - Build Tailwind lokal, bukan CDN runtime.
+      - Minify JS/CSS, gzip/brotli + header cache di production.
+   g. Batasan jujur:
+      - Skor lokal cenderung lebih tinggi karena tanpa latensi
+        internet (server dan browser satu mesin); Lighthouse
+        Desktop tetap simulasi throttling RTT 40 ms / 10.240 Kbps.
+      - Data yang diuji seed demo, bukan data production.
+      - Hanya kategori Performance, mode Desktop, dua halaman Member.
+
+4. SESI TANYA JAWAB
+   - Jawab dari cheat sheet. Kalau tidak tahu, jujur bilang belum
+     diuji/diketahui, jangan mengarang angka.
+   - Angka yang tidak hafal: buka tabel di dokumen, itu wajar.
+
+5. PENUTUP (30 detik)
+   - Ringkas satu kalimat: pre-lab menunjukkan request dan kompresi
+     lebih menentukan load time daripada ukuran halaman; Lab Session
+     menunjukkan bottleneck AppCenter ada di bundle JavaScript.
+   - Ucapkan terima kasih, tawarkan menunjukkan bukti/link hasil.
+
+============================================================
+C. SETELAH DEMO
+============================================================
+[ ] Logout dari dashboard Member.
+[ ] Stop server lokal (Ctrl+C di terminal) bila sudah tidak dipakai.
+[ ] DBngin boleh dibiarkan Running atau di-stop, tidak masalah.
+
+
+[Catatan versi superpowers: kredensial demo lokal disamarkan; kredensial aslinya ada di file lokal Mac fiko.]

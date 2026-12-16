@@ -1,0 +1,175 @@
+CHEAT SHEET DEMO MODUL 6 — NON-FUNCTIONAL TESTING
+Wiji Fiko Teren — NIM 202310370311437 (ganjil) — Informatika AD / PKPL D
+
+============================================================
+ANGKA KUNCI PRE-LAB (Pingdom, dari Tokyo, 16 Des 2026 malam)
+============================================================
+I-Lab (i-lab.umm.ac.id):
+  Grade B 86 | load 1,36 dtk (run 1: 1,46) | 2,6 MB | 35 request
+  Gambar 2,1 MB = 78,55% (bottleneck) | JS 458,8 KB | HTML 8,6 KB
+  CSS 12,4 KB 1 file | satu domain | semua 200 OK | gzip A 100
+  Kelemahan: Expires headers F 45, fewer requests E 60
+  Teknologi: Next.js (path /_next/static/)
+
+Informatika (informatika.umm.ac.id):
+  Grade D 68 | load 3,31 dtk | 4,1 MB | 158 request
+  JS 1,8 MB = 43,46% (bottleneck) | 59 script + 53 CSS (plugin WP)
+  Font 887,8 KB | embed YouTube 976,9 KB = 24,73%, 13 request
+  gzip F | Expires F | fewer requests F | 3 redirect 302
+  Teknologi: WordPress (path /wp-content/plugins/, /wp-content/themes/)
+
+Perbandingan:
+  Selisih grade 18 poin | load time beda 1,95 dtk (2,4x)
+  Ukuran hanya beda 58%, request beda 4,5x lipat
+  Kesimpulan: yang bikin lambat = jumlah request + gzip belum
+  memadai + domain pihak ketiga, bukan ukuran halaman saja.
+  Catatan: breakdown Informatika total 4,0 MB/154 request vs
+  ringkasan 4,1 MB/158 = selisih pembulatan/pengelompokan Pingdom.
+
+Link hasil:
+  I-Lab       : https://tools.pingdom.com/#689fd23dc0800000
+                (pembanding #689fd11919400000, 1,46 dtk)
+  Informatika : https://tools.pingdom.com/#689fd1c250800000
+
+============================================================
+ANGKA KUNCI LAB SESSION (Lighthouse Desktop, Performance)
+============================================================
+Proyek AppCenter lokal http://localhost:4829, 3 run per halaman,
+nilai median yang dipakai. Lighthouse 13.6.0 via Chrome DevTools.
+
+Login (/#/member/login), run 100/99/100:
+  Median skor 100 | FCP 594 ms | LCP 594 ms | TBT 0 ms | CLS 0
+  Speed Index 687 ms | 2,94 MB | 16 request
+
+Dashboard Member (/#/member/dashboard), run 71/98/99:
+  Median skor 98 | FCP 565 ms | LCP 565 ms | TBT 0 ms | CLS 0,004
+  Speed Index 1.543 ms | 2,79 MB | 12 request
+  Run 1 skor 71 = cold start (cache dingin + Tailwind CDN
+  dikompilasi pertama kali), FCP/LCP 2,6 dtk. Run 2-3 stabil.
+
+Bottleneck:
+  Bundle JS SPA +/-2,72 MB (92-97% byte weight)
+  Unused JavaScript +/-2,4 MB (opportunity terbesar)
+  Unused CSS 38-53 KiB | minify JS 17 KiB, CSS 16 KiB
+  HTML awal +/-3 KB (shell SPA) | respons server 0-20 ms
+  -> bottleneck di bundle browser, bukan server/database.
+
+Setup lokal:
+  MySQL DBngin 8.4.7 port 3306, database appcenter_pkpl
+  Skema Prisma 40 model -> 40 tabel, seed 1 Member + 1 admin
+  + 1 kategori + 3 produk. Database online down, jadi yang
+  dimigrasi skema + seed demo, bukan data production.
+
+Akun demo lokal:
+  Member : <email demo lokal> / <password demo lokal>
+  Admin  : <username admin demo lokal> / <password demo lokal> (PIN <PIN demo lokal>)
+
+Rekomendasi: code splitting/lazy loading per route, build
+Tailwind lokal (bukan CDN), minify JS/CSS, gzip/brotli +
+header cache di production.
+
+============================================================
+DEFINISI METRIK (bahasa sederhana)
+============================================================
+Performance Grade (Pingdom):
+  Nilai A-F (skor 0-100) dari aturan optimasi Pingdom: gzip,
+  Expires headers, jumlah request, CSS di atas, DNS lookup, dll.
+  Ini nilai kepatuhan optimasi, bukan kecepatan murni.
+
+Page Load Time: waktu sampai halaman selesai dimuat penuh.
+Page Size: total ukuran semua aset halaman.
+Number of Requests: berapa file yang diminta browser; makin
+  banyak, makin besar overhead koneksi/header per file.
+
+Expires headers: header cache supaya browser tidak mengunduh
+  ulang aset statis (gambar/JS/CSS) di kunjungan berikutnya.
+gzip: kompresi file teks (HTML/CSS/JS) saat dikirim server,
+  ukuran transfer jauh lebih kecil.
+
+FCP (First Contentful Paint): konten pertama tampil di layar.
+LCP (Largest Contentful Paint): elemen konten terbesar tampil.
+TBT (Total Blocking Time): total waktu main thread terblokir
+  tugas panjang, selama itu halaman susah merespons klik/ketik.
+CLS (Cumulative Layout Shift): seberapa besar layout bergeser
+  tak terduga saat loading; makin kecil makin stabil.
+Speed Index: seberapa cepat isi halaman terlihat terisi penuh.
+Byte weight: total ukuran data yang diunduh halaman.
+Cold start: run pertama saat cache masih kosong, biasanya
+  paling lambat; karena itu dipakai median 3 run.
+Throttling Lighthouse Desktop: simulasi jaringan RTT 40 ms,
+  throughput 10.240 Kbps, CPU multiplier 1.
+
+============================================================
+JAWABAN SINGKAT PERTANYAAN YANG MUNGKIN DITANYA
+============================================================
+Q: Kenapa pre-lab website-nya I-Lab dan Informatika?
+A: Ketentuan Modul 6: proyek web + NIM ganjil menguji I-Lab dan
+   Informatika UMM dengan Pingdom. NIM saya ganjil (437).
+
+Q: Kenapa lokasi pengujian Tokyo?
+A: Lokasi Asia-Pasifik yang disediakan Pingdom; yang penting
+   sama untuk kedua website supaya perbandingannya adil.
+
+Q: Kenapa I-Lab diuji dua kali?
+A: Cek konsistensi. Hasilnya identik (grade, ukuran, request,
+   breakdown sama), load time hanya beda 0,10 detik.
+
+Q: Kenapa Informatika lambat padahal ukurannya tidak jauh beda?
+A: Request-nya 158 vs 35 sehingga overhead per request menumpuk,
+   gzip belum memadai, dan banyak domain pihak ketiga
+   (YouTube saja 976,9 KB).
+
+Q: Apa itu Expires headers dan kenapa nilainya F?
+A: Header cache aset statis. F berarti belum diatur memadai,
+   jadi pengunjung berulang mengunduh ulang file yang sama.
+   Kedua website lemah di aspek ini.
+
+Q: Beda Pingdom dan Lighthouse?
+A: Pingdom menguji website yang sudah online dari server luar.
+   Lighthouse menguji halaman lewat Chrome DevTools, cocok untuk
+   proyek yang masih lokal. Modul 6 halaman 19: hosted = Pingdom,
+   lokal = Lighthouse.
+
+Q: Kenapa Lab Session pakai Lighthouse, bukan Pingdom?
+A: Karena proyeknya dijalankan lokal di localhost:4829.
+   NIM ganjil hanya menentukan website pre-lab, bukan tool
+   Lab Session.
+
+Q: Kenapa database-nya lokal?
+A: Database online proyek sedang down dan tidak bisa diakses,
+   jadi dipakai MySQL lokal DBngin supaya aplikasi tetap jalan.
+   Skema Prisma diterapkan ke database lokal dan diisi seed demo;
+   data production tidak dimigrasi karena tidak bisa diekspor.
+
+Q: Kenapa skor Lighthouse tinggi sekali (98-100), valid?
+A: Valid untuk kondisi lokal, dengan batasan yang saya sebutkan:
+   tidak ada latensi internet karena server dan browser satu
+   mesin. Di production skornya akan lebih rendah, terutama
+   karena bundle JS 2,72 MB harus diunduh lewat internet.
+
+Q: Kenapa run 1 dashboard hanya 71?
+A: Cold start: cache dingin dan Tailwind CDN dikompilasi pertama
+   kali, FCP/LCP 2,6 detik. Run 2-3 stabil 98-99. Makanya dipakai
+   median dan semua run tetap dilaporkan.
+
+Q: Bottleneck AppCenter apa? Perbaikan pertamanya?
+A: Bundle JavaScript SPA +/-2,72 MB, sekitar 2,4 MB di antaranya
+   tidak terpakai di halaman yang diuji. Perbaikan pertama:
+   code splitting/lazy loading per route, lalu build Tailwind
+   lokal dan gzip/brotli + header cache di production.
+
+Q: Kenapa Speed Index dashboard lebih lambat dari login padahal
+   FCP-nya mirip?
+A: FCP/LCP mengukur tampil awal dan elemen terbesar, Speed Index
+   mengukur keterisian visual keseluruhan. Dashboard terisi
+   bertahap setelah data Member dimuat, jadi SI-nya 1,54 detik
+   vs login 0,69 detik.
+
+Q: Apa kesimpulan Modul 6 ini?
+A: Load time tidak ditentukan ukuran halaman saja; jumlah
+   request, kompresi, cache, dan domain pihak ketiga sangat
+   berpengaruh. Di proyek saya sendiri, bottleneck-nya ukuran
+   bundle JavaScript.
+
+
+[Catatan versi superpowers: kredensial demo lokal disamarkan; kredensial aslinya ada di file lokal Mac fiko.]

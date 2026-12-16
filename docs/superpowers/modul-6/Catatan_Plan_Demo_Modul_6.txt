@@ -1,0 +1,34 @@
+PLAN DEMO / LAB SESSION MODUL 6 (belum dieksekusi — menunggu persetujuan fiko)
+Disusun 16 Desember 2026, berdasarkan pembacaan ulang PDF Modul 6 hlm. 16-17, 19-20.
+
+KOREKSI / PENGECEKAN ULANG TERHADAP YANG SUDAH DIKERJAKAN
+1. Pre-lab (hlm. 19): NIM ganjil = Pingdom I-Lab + Informatika, analisis mendalam, bandingkan, presentasikan ke asisten. SUDAH SESUAI: kedua website diuji, laporan berisi analisis + perbandingan, tinggal presentasi.
+2. Template resmi sebenarnya disebut di bagian Lab Session (hlm. 19: "Document the testing results using the provided template"). Memakainya juga untuk laporan pre-lab tidak melanggar (pre-lab tidak mewajibkan format tertentu), tetapi Lab Session WAJIB membuat dokumen BARU dari template yang sama untuk proyek sendiri — bukan menimpa laporan pre-lab.
+3. Lab Session juga mewajibkan: screenshot + penjelasan hasil, dan link dokumentasi proyek web di bagian yang ditentukan. Di template tidak ada section khusus link, jadi link repo/dokumentasi AppCenter akan ditaruh di General Information + Appendices agar pasti terlihat.
+4. Tidak ada deadline/H-1 dan tidak ada kewajiban upload ILAB yang tertulis di PDF Modul 6 (beda dengan Modul 5). Jangan berasumsi; ikuti instruksi asisten saat sesi.
+5. Rubrik (hlm. 20): Analisis 40%, Pemahaman & kelancaran demo 35%, Kelengkapan dokumentasi 25%. Demo dinilai dari kemampuan menjelaskan prosedur, tool, metrik, hasil, dan bottleneck.
+
+DEMO ITU SEBENARNYA DUA HAL
+A. Presentasi pre-lab ke asisten (analisis Pingdom I-Lab vs Informatika) — bahan sudah siap (laporan + Catatan_Demo_Modul_6.txt).
+B. Lab Session: performance testing proyek sendiri (AppCenter, scope Member) + dokumentasi template + demo/penjelasan ke asisten.
+
+KEPUTUSAN YANG PERLU DIPILIH SEBELUM EKSEKUSI (hlm. 19)
+- Opsi 1 (REKOMENDASI): AppCenter lokal http://localhost:4829 -> Lighthouse via Chrome DevTools (prosedur hlm. 17). Alasan: SUT yang didaftarkan sejak Modul 1 adalah AppCenter lokal v2.0.0-pkpl scope Member; konsisten dengan modul-modul sebelumnya.
+- Opsi 2: AppCenter production yang sudah hosted (appcenter.ziqva.com) -> Pingdom. Risiko: versi production bisa berbeda dari SUT PKPL, dan hasil Pingdom production tidak mewakili build lokal yang diuji di Modul 1-5.
+Rekomendasi: Opsi 1. Opsi 2 hanya jika asisten secara eksplisit meminta yang hosted.
+
+RENCANA EKSEKUSI LAB SESSION (setelah disetujui)
+1. Persiapan: jalankan AppCenter lokal di Mac, pastikan halaman terbuka normal di Chrome; cek tab Lighthouse bawaan DevTools (Inspect/F12) — install extension Lighthouse dari Chrome Web Store HANYA jika tab bawaan tidak ada (sesuai urutan hlm. 17, tapi bawaan DevTools adalah Lighthouse yang sama).
+2. Halaman yang diuji (scope Member): (a) halaman login/landing sebelum login, (b) dashboard Member setelah login. Keduanya dicatat terpisah.
+3. Konfigurasi: kategori Performance saja (fokus modul), mode Desktop sebagai hasil utama (aplikasi web desktop); mode Mobile sebagai pembanding bila waktu cukup.
+4. Jalankan tiap halaman 3 kali, ambil nilai tengah (median) agar tidak tertipu satu run anomali; catat semua run.
+5. Metrik yang dicatat: Performance score, FCP, LCP, TBT, CLS, Speed Index, total ukuran halaman & jumlah request (dari network summary Lighthouse), Opportunities dan Diagnostics teratas.
+6. Screenshot: skor + metrik utama, opportunities/diagnostics, dan halaman yang diuji.
+7. Dokumentasi: dokumen baru dari template resmi (General Information berisi nama proyek, URL lokal, tanggal, link dokumentasi/repo AppCenter; Testing Summary; Testing Details disesuaikan ke metrik Lighthouse; Improvement Recommendations; Findings Analysis and Conclusion; Appendices berisi screenshot). Semua angka dicocokkan ke screenshot, tidak ada placeholder/contoh tersisa.
+8. Catatan demo Lab Session: urutan presentasi (prosedur -> tool -> metrik -> hasil -> bottleneck -> rekomendasi), angka kunci, dan Q&A (kenapa Lighthouse bukan Pingdom, arti FCP/LCP/TBT/CLS, kenapa skor bisa berubah antar-run, beda hasil lokal vs production).
+9. Simpan semua di folder Modul 6 Mac, verifikasi listing; upload ILAB hanya jika asisten menginstruksikan.
+
+RISIKO / CATATAN
+- Skor Lighthouse lokal cenderung lebih tinggi dari kondisi internet nyata (tanpa latensi jaringan); ini dijelaskan apa adanya di laporan, bukan diklaim sebagai performa production.
+- Hasil Lighthouse bervariasi antar-run (CPU, ekstensi Chrome); mitigasi: 3 run + median, ekstensi dimatikan/incognito bila perlu, kondisi dicatat.
+- Halaman Member butuh sesi login; pastikan akun test Member siap sebelum sesi agar demo tidak tersendat.

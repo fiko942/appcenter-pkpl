@@ -1,0 +1,37 @@
+PLAN MODUL 6 — NON-FUNCTIONAL TESTING (PRE-LAB DULU)
+Identitas: Wiji Fiko Teren, NIM 202310370311437 (ganjil), Informatika AD / PKPL D, UMM.
+Sumber: PDF Module 6 - Non-functional Testing v2.0 (20 halaman), dibaca visual per halaman.
+
+KESIMPULAN TUGAS
+- Proyek fiko berbasis web (AppCenter Member), jadi jalur pre-lab = Web-Based Project.
+- NIM ganjil: performance testing memakai Pingdom pada dua website: I-Lab website dan Informatics UMM website.
+- URL yang akan dipakai: I-Lab https://i-lab.umm.ac.id/ dan Informatika UMM https://informatika.umm.ac.id/
+- Hasil kedua website dianalisis mendalam, dibandingkan performanya, lalu dipresentasikan ke asisten.
+- Lab Session berikutnya: performance testing proyek sendiri (AppCenter). Karena AppCenter lokal (localhost:4829), toolnya Lighthouse; Pingdom hanya jika website sudah hosted. Dokumentasi memakai template resmi, berisi screenshot dan penjelasan hasil, plus link dokumentasi proyek web.
+
+YANG PERLU DISIAPKAN / DIINSTALL
+- Pre-lab: tidak perlu install aplikasi khusus. Pingdom adalah layanan web di https://tools.pingdom.com/; cukup browser dan koneksi internet.
+- Lab Session: Google Chrome + Lighthouse. Modul menyuruh install ekstensi Lighthouse dari Chrome Web Store, tetapi Lighthouse juga tersedia bawaan di Chrome DevTools. Rencana: cek dulu tab Lighthouse di DevTools; install ekstensi hanya jika tab tidak tersedia.
+- Aplikasi AppCenter harus bisa dijalankan lokal untuk Lighthouse saat Lab Session.
+- Template resmi web: Non-Functional Web Testing Template (Google Docs) dari link di halaman 19 modul. Template mobile tidak dipakai.
+- Isi template contoh: General Information (nama website, URL, tanggal), Testing Summary (page load time, page size, number of requests, performance grade), Testing Details (page size & elements, number of requests, detailed file request analysis, improvement recommendations), Findings Analysis and Conclusion, Appendices opsional (charts/diagrams, HTTP request details).
+
+STEP EKSEKUSI PRE-LAB (setelah plan disetujui)
+1. Download/salin template web resmi ke folder Modul 6.
+2. Jalankan Pingdom untuk I-Lab, catat test location, page load time, page size, requests, performance grade, distribusi elemen/request, rekomendasi perbaikan, dan screenshot report.
+3. Jalankan Pingdom untuk Informatika UMM dengan test location yang sama agar perbandingan adil; catat metrik dan screenshot yang sama.
+4. Ulangi tiap website beberapa kali bila hasil pertama anomali, lalu pakai run yang representatif dan jelaskan variasinya.
+5. Susun laporan dari template: dua website, tabel perbandingan, analisis bottleneck, rekomendasi, kesimpulan.
+6. Buat catatan demo: urutan presentasi, angka kunci, alasan perbedaan performa, dan jawaban pertanyaan asisten.
+7. Verifikasi laporan: semua angka cocok dengan screenshot Pingdom, tidak ada placeholder template tersisa.
+8. Simpan deliverable final di folder Modul 6 Mac; submit ke ILAB mengikuti instruksi asisten bila diminta.
+
+RUBRIK
+- Analysis of Testing Results 40%: interpretasi metrik, bottleneck, evaluasi, kesimpulan.
+- Understanding and Fluency in Demo Presentation 35%: prosedur, tool, metrik, hasil.
+- Completeness of Documentation 25%: screenshot, hasil, info pendukung di template.
+
+CATATAN RISIKO
+- Pingdom tidak bisa menguji localhost; itu sebabnya pre-lab memakai website publik dan Lab Session lokal memakai Lighthouse.
+- Hasil Pingdom dipengaruhi lokasi server test dan kondisi jaringan saat run; lokasi test harus sama untuk kedua website dan dicatat di laporan.
+- PDF tidak menyebut deadline/H-1 untuk Modul 6; jangan mengasumsikan aturan Modul 5 berlaku di sini.

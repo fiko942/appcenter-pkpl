@@ -1,0 +1,29 @@
+CATATAN DEMO PRE-LAB MODUL 6 — Pingdom I-Lab vs Informatika UMM
+Wiji Fiko Teren — NIM 202310370311437 (ganjil) — Informatika AD / PKPL D
+
+URUTAN PRESENTASI
+1. Ketentuan: proyek web + NIM ganjil = Pingdom pada website I-Lab dan Informatika UMM.
+2. Metode: tools.pingdom.com, Test from Asia - Japan - Tokyo untuk KEDUA website (adil), 16 Des 2026 malam. I-Lab diuji 2x: 1,46 dtk dan 1,36 dtk, grade/ukuran/request identik -> hasil konsisten.
+3. Hasil utama: I-Lab grade B 86, 1,36 dtk, 2,6 MB, 35 request. Informatika grade D 68, 3,31 dtk, 4,1 MB, 158 request.
+4. I-Lab: bottleneck gambar 2,1 MB (78,55%); satu domain, semua 200 OK; gzip A 100; kelemahan Expires headers F 45 dan fewer requests E 60.
+5. Informatika: bottleneck request JS/CSS plugin WordPress (59 script + 53 CSS), JS 1,8 MB (43,46%), font 887,8 KB, embed YouTube 976,9 KB (24,73%); gzip F, Expires F, fewer requests F; 3 redirect 302.
+6. Perbandingan: Informatika hanya ~58% lebih besar tapi ~2,4x lebih lambat -> penyebabnya jumlah request 4,5x lipat, gzip belum memadai, dan domain pihak ketiga, bukan ukuran saja.
+7. Rekomendasi: I-Lab kompres gambar + header cache. Informatika aktifkan gzip, bundling/minify JS-CSS, Expires headers, kurangi font, lazy-load embed YouTube.
+8. Catatan jujur: fungsi kedua website berbeda (aplikasi layanan vs portal konten), hasil Pingdom potret sesaat dari Tokyo; pola bottleneck yang dibandingkan.
+
+ANGKA KUNCI (hafalkan)
+- I-Lab: B 86 | 1,36 dtk (run1 1,46) | 2,6 MB | 35 req | gambar 78,55% | HTML 8,6 KB | CSS 12,4 KB 1 file
+- Informatika: D 68 | 3,31 dtk | 4,1 MB | 158 req | JS 1,8 MB 43,46% | 59 script + 53 CSS | YouTube 976,9 KB | font 887,8 KB
+- Selisih: grade 18 poin, load time 1,95 dtk, request 4,5x
+
+Q&A YANG MUNGKIN DITANYA
+- Kenapa lokasi Tokyo? Lokasi Asia-Pasifik terdekat yang disediakan Pingdom; yang penting sama untuk kedua website agar perbandingan adil.
+- Kenapa I-Lab dua kali? Memastikan konsistensi; hasilnya identik kecuali load time beda 0,10 dtk.
+- Kenapa total breakdown Informatika 4,0 MB/154 request, ringkasan 4,1 MB/158? Selisih pembulatan/pengelompokan Pingdom sendiri; headline memakai ringkasan, breakdown dipakai apa adanya dan dijelaskan di laporan.
+- Apa itu Expires headers? Header cache agar browser tidak mengunduh ulang aset statis pada kunjungan berikutnya; keduanya lemah di aspek ini.
+- Apa beda Pingdom dan Lighthouse? Pingdom menguji website yang sudah online dari server luar; Lighthouse (Lab Session) menguji proyek sendiri yang masih lokal lewat Chrome DevTools.
+- Kenapa Informatika lambat padahal ukurannya tidak jauh beda? Request 158 vs 35 (overhead per request), gzip belum aktif memadai, dan banyak domain pihak ketiga.
+
+LINK HASIL
+- I-Lab: https://tools.pingdom.com/#689fd23dc0800000 (pembanding: #689fd11919400000)
+- Informatika: https://tools.pingdom.com/#689fd1c250800000

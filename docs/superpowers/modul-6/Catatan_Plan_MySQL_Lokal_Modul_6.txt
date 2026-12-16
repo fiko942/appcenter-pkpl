@@ -1,0 +1,22 @@
+PLAN MYSQL LOKAL UNTUK LAB SESSION MODUL 6 (AppCenter lokal + Lighthouse)
+Disusun 16 Desember 2026. Database online proyek sedang down/tidak bisa diakses.
+
+REKOMENDASI APLIKASI: DBngin (https://dbngin.com/)
+- Gratis, native macOS (Apple Silicon/Intel), dari tim TablePlus.
+- Satu klik start/stop server MySQL, tanpa Docker, tanpa Homebrew, tanpa konfigurasi terminal.
+- Bisa banyak versi MySQL berdampingan, masing-masing port sendiri.
+- Alternatif ditolak: MAMP (bundel Apache/PHP tidak dibutuhkan, MySQL-nya versi lama), Homebrew (CLI saja, rawan konflik versi), Docker/OrbStack (lebih berat, overkill untuk kebutuhan ini), installer resmi Oracle (besar, kaku).
+
+YANG FIKO LAKUKAN (sekali saja)
+1. Download DBngin dari https://dbngin.com/ lalu install seperti aplikasi Mac biasa (drag ke Applications).
+2. Buka DBngin, klik + New Server, pilih MySQL versi 8.x (8.0.x bila tersedia), nama server: appcenter-pkpl, port 3306, klik Create, lalu Start.
+3. Kabari Muse kalau servernya sudah running (screenshot cukup).
+
+YANG MUSE LAKUKAN SETELAH ITU
+1. Buat database lokal appcenter_pkpl di MySQL DBngin.
+2. Migrasi SKEMA dari prisma/schema.prisma proyek (44 model) ke database lokal dengan prisma db push. Catatan jujur: DATA production tidak bisa dimigrasi selama database online down dan tidak ada file dump; yang dimigrasi adalah struktur tabelnya. Bila nanti database online hidup lagi / ada dump, data bisa diimpor menyusul.
+3. Seed data minimal secukupnya untuk demo: akun Member test, admin, dan beberapa produk katalog, supaya halaman login + dashboard Member bisa diuji Lighthouse.
+4. Arahkan aplikasi lokal ke database lokal lewat konfigurasi environment terpisah, TANPA menimpa .env production yang ada (file aslinya dibackup/dibiarkan utuh).
+5. Jalankan AppCenter lokal di http://localhost:4829, verifikasi halaman login dan dashboard Member terbuka normal.
+6. Jalankan Lighthouse (kategori Performance, mode Desktop, 3 run per halaman, ambil median), ambil screenshot.
+7. Susun dokumen Lab Session baru dari template resmi (versi Lighthouse lokal, menggantikan versi Pingdom production) + perbarui catatan demo, simpan di folder Modul 6, verifikasi tidak ada placeholder.
